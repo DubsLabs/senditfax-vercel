@@ -13,7 +13,7 @@ import "../../../styles/wordpress-post.css";
 
 // Posts are statically generated and refreshed every hour (ISR) instead of
 // hitting WordPress on every request.
-export const revalidate = 3600;
+export const revalidate = 86400;
 export const dynamicParams = true;
 
 // Prerender only the newest posts at build time; the rest are generated on
