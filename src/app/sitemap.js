@@ -1,7 +1,7 @@
 import { getAllPostSummaries } from '../utils/wordpress';
 
-// Enable ISR for sitemap - revalidate every hour
-export const revalidate = 3600; // 1 hour
+// Enable ISR for sitemap - revalidate daily
+export const revalidate = 86400; // 24 hours (Vercel Hobby ISR write quota)
 
 export default async function sitemap() {
   const baseUrl = 'https://senditfax.com';
@@ -94,7 +94,7 @@ export default async function sitemap() {
   // so WordPress never drops entries and every post is listed.
   let blogPosts = [];
   try {
-    const summaries = await getAllPostSummaries(3600);
+    const summaries = await getAllPostSummaries(86400);
     blogPosts = summaries.map((post) => ({
       url: `${baseUrl}/blog/${post.slug}`,
       lastModified: new Date(post.modified || post.date),

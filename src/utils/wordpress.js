@@ -2,7 +2,7 @@ const WORDPRESS_API_URL = "https://blog.senditfax.com/wp-json/wp/v2";
 
 // Default cache lifetime for WordPress data (ISR). Posts change rarely, and
 // per-request fetching made every blog view hit WordPress 3-4 times.
-const DEFAULT_REVALIDATE = 3600;
+const DEFAULT_REVALIDATE = 86400;
 
 const SITE_HOSTS = ["senditfax.com", "www.senditfax.com"];
 const BLOG_HOST_PATTERN = /^https?:\/\/blog\.senditfax\.com/i;

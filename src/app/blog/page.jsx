@@ -9,7 +9,7 @@ import { generateBreadcrumbSchema } from "../../utils/breadcrumbSchema";
 
 // WordPress data is cached for an hour (see utils/wordpress.js); the page
 // itself renders per request because it reads ?page=.
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 function pageNumberFrom(params) {
   const parsed = parseInt(params?.page || "1", 10);
