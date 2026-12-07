@@ -9,6 +9,11 @@ import { v4 as uuidv4 } from "uuid";
 
 import useAlertStore from "../store/useAlertStore";
 
+// Page limits (3 free / 25 paid) are what actually bound a fax; the file cap
+// only needs to be high enough that people with several documents are not
+// stopped before they reach the page limit.
+const MAX_FILES = 10;
+
 export default function UppyFileUploader({ uppyFiles, setUppyFiles, totalPages, setTotalPages }) {
   const [addInfo, addWarning, addError] = useAlertStore((state) => [state.addInfo, state.addWarning, state.addError]);
 
@@ -23,7 +28,7 @@ export default function UppyFileUploader({ uppyFiles, setUppyFiles, totalPages, 
 
   const uppy = new Uppy({
     restrictions: {
-      maxNumberOfFiles: 3,
+      maxNumberOfFiles: MAX_FILES,
       allowedFileTypes: allowedTypes,
     },
     autoProceed: false,
@@ -35,7 +40,7 @@ export default function UppyFileUploader({ uppyFiles, setUppyFiles, totalPages, 
   });
 
   uppy.on("file-added", async (file) => {
-    if (uppyFiles.length >= 3) return addError("You can add only 3 files");
+    if (uppyFiles.length >= MAX_FILES) return addError(`You can add only ${MAX_FILES} files`);
     if (totalPages > 25) return addError("You have exceeded the maximum limit 25 pages.");
 
     if (!allowedTypes.includes(`.${file.extension}`)) {
